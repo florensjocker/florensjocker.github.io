@@ -51,6 +51,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .case:hover img{filter:saturate(1.15) brightness(1.06)}
 a{transition:color .2s ease,text-decoration-color .2s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shadow.radar{margin-top:28px}
 </style>
 </head>
 <body>
@@ -152,11 +153,6 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
       <h2>Circular ambitions have outpaced their results</h2>
       <p>The construction sector is the largest consumer of raw materials in the Netherlands. Nearly all of its waste is recycled, yet most of it ends up in low-grade applications such as road foundations. Policy translates circular ambitions into strategies and actions, and that translation stalls in both directions. Ambitions are set far ahead without a spatial boundary a place can act on. Actions stay local and temporary, and what they reveal has no route back to the goals.</p>
       <p>A material loop can only close within a spatial boundary, and closing it needs nearby room to sort, store and process materials. Area development is where goals, actors, facilities and released materials meet within one boundary. That makes it the place where these questions become concrete.</p>
-      <div class="shadow radar">
-        <h3>Research Radar</h3>
-        <p>To keep up with the field, a weekly radar scans new research, policy and public debate on circular area development and ranks what it finds for me to review.</p>
-        <a class="repolink" href="https://github.com/florensjocker/research-radar">How the radar works</a>
-      </div>
     </div>
     <div>
       <div class="stat">
@@ -164,13 +160,18 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
         <div><b data-count="8" data-suffix="%">8%</b><span>of construction material receives an equivalent or higher-value application</span></div>
       </div>
       <p class="src">Sources: van der Schuit, J., van Hoorn, A., Sorel, N. and Rood, T. (2023). <a href="https://pbl.nl/downloads/pbl-2023-kenmerken-voorraad-en-materiaalketens-van-de-bouw-4853-pdf"><i>Kenmerken, voorraad en materiaalketens van de bouw</i></a>. PBL Planbureau voor de Leefomgeving, p. 23, based on Rijkswaterstaat (2020). Circle Economy and Metabolic (2022). <a href="https://www.circle-economy.com/resources/circularity-gap-report-built-environment-the-netherlands"><i>The Circularity Gap Report: Built Environment, the Netherlands</i></a>.</p>
+      <div class="shadow radar">
+        <h3>Research Radar</h3>
+        <p>To keep up with the field, a weekly radar scans new research, policy and public debate on circular area development and ranks what it finds for me to review.</p>
+        <a class="repolink" href="https://github.com/florensjocker/research-radar">How the radar works</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
 .chead{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:24px}
-.chead p{max-width:34em;color:var(--mute);margin:0}
+.chead p{max-width:none;color:var(--mute);margin:0}
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .case img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e9ecf1}
 .case .city{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute);margin-top:14px}
