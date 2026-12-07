@@ -282,16 +282,16 @@ const pubEl=document.getElementById("pubs");
 pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors)}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are in preparation. They will be listed here with links once they are published.</p></div>`;
 
 const acts=[
-  ["2026 to now","Council member, Dutch Circular Economy PhD-Postdoc Network","https://ce-network.github.io/","Representing TU Delft in the network. Co-organised its symposium Bridging Circular Society Research Silos in Utrecht, November 2026."],
+  ["2026 onwards","Council member, Dutch Circular Economy PhD-Postdoc Network","https://ce-network.github.io/","Representing TU Delft in the network. Co-organised its symposium Bridging Circular Society Research Silos in Utrecht, November 2026."],
   ["Mar 2027","Workshop, Nationale Conferentie Circulaire Economie","https://www.nederlandcirculairin2050.nl/actueel/ncce","Co-organiser of an afternoon workshop in Rotterdam that builds on the symposium results."],
-  ["2026 to now","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners."],
-  ["2026 to now","Circular Built Environment Hub, TU Delft","https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment","Member of the faculty hub on circularity in the built environment."]
+  ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners."],
+  ["2026 onwards","Circular Built Environment Hub, TU Delft","https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment","Member of the faculty hub on circularity in the built environment."]
 ];
 const lk=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
 document.getElementById("acts").innerHTML=acts.map(a=>`<li><span class="d">${a[0]}</span><div><b>${lk(a[1],a[2])}</b><p>${a[3]}</p></div></li>`).join("");
 
 const work=[
-  ["2026 to now","PhD researcher, TU Delft","https://act.sites.uu.nl/","Circular Area Development in the Department of Management in the Built Environment, within the NWO-funded ACT! consortium."],
+  ["2026 onwards","PhD researcher, TU Delft","https://act.sites.uu.nl/","Circular Area Development in the Department of Management in the Built Environment, within the NWO-funded ACT! consortium."],
   ["2025","Business consultant, ZICHT Consultants","https://www.zichtconsultants.nl/","Energy and infrastructure advice for clients such as ProRail, TenneT and Schiphol."],
   ["2023 to 2024","Research intern, City of Amsterdam","https://www.energielabzuidoost.nl/living-lab-oud/life-arenapoort/","LIFE (Local Inclusive Future Energy) living lab. Stakeholder and project management in a district energy flexibility project at ArenaPoort, Amsterdam Zuidoost, with TU Delft and Liander, including workshops with residents and entrepreneurs."],
   ["2023 to 2024","Executive director, Young Urban Engineers","https://www.youngurbanengineers.com/","Led the start-up consultancy: recruitment and supervision of team members, client acquisition and project management."],
