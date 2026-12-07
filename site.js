@@ -16,7 +16,7 @@ const pubs=[
 ];
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pubEl=document.getElementById("pubs");
-pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors)}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are in preparation. They will be listed here with links once they are published.</p></div>`;
+pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors).replace(/\.$/,"")}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are in preparation. They will be listed here with links once they are published.</p></div>`;
 
 const acts=[
   ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners. Funded by NWO under NWA-ORC 2023, <a href=\"https://doi.org/10.61686/YKEGF27760\">doi.org/10.61686/YKEGF27760</a>."],
