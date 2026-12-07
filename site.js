@@ -21,7 +21,7 @@ pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span 
 const acts=[
   ["2026 onwards","Council member, Dutch Circular Economy PhD-Postdoc Network","https://ce-network.github.io/","Representing TU Delft in the network. Co-organised its symposium Bridging Circular Society Research Silos in Utrecht, November 2026."],
   ["Mar 2027","Workshop, Nationale Conferentie Circulaire Economie","https://www.nederlandcirculairin2050.nl/actueel/ncce","Co-organiser of an afternoon workshop in Rotterdam that builds on the symposium results."],
-  ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners."],
+  ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners. Funded by NWO under NWA-ORC 2023, <a href=\"https://doi.org/10.61686/YKEGF27760\">doi.org/10.61686/YKEGF27760</a>."],
   ["2026 onwards","Circular Built Environment Hub, TU Delft","https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment","Member of the faculty hub on circularity in the built environment."]
 ];
 const lk=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
