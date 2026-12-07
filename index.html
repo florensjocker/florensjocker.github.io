@@ -80,9 +80,9 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
 .hero{position:relative;overflow:hidden;color:#fff;background:#2b3243;padding-block:clamp(56px,8vw,112px)}
 .hero::after{content:"";position:absolute;inset:-2%;z-index:0;background:url("img/hero-demolition.jpg") center 62%/cover no-repeat;animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1) translateX(0)}to{transform:scale(1.07) translateX(-1.5%)}}
-.hero .head>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.hero .head>*:nth-child(2){animation-delay:.18s}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .head>*{animation:up 1.8s cubic-bezier(.16,.8,.24,1) .15s both}
+.hero .head>*:nth-child(2){animation-delay:.55s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,36,50,.82) 0%,rgba(30,36,50,.62) 55%,rgba(30,36,50,.45) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .hero .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:end}
