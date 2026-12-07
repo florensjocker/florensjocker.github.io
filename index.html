@@ -244,11 +244,13 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .foot .prof small{font-size:13px;color:#c2cad7}
 .foot .bio{grid-column:1/-1;border-top:1px solid #56617a;padding-top:20px}
 .foot .bio p{max-width:60em;color:#eef1f5}
-.foot .bio button{margin-top:12px;font:inherit;font-size:14px;color:#fff;background:transparent;border:1px solid #8f9ab0;padding:10px 16px;min-height:44px;cursor:pointer}
+.foot .biorow{display:flex;align-items:center;gap:16px 32px}
+.foot .biorow p{margin:0}
+.foot .bio button{flex:none;font:inherit;font-size:14px;color:#fff;background:transparent;border:1px solid #8f9ab0;padding:10px 16px;min-height:44px;cursor:pointer}
 .foot .bio button:hover{border-color:var(--cyan)}
 .foot .bio button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .foot .end{grid-column:1/-1;border-top:1px solid #56617a;padding-top:16px;font-size:13px;color:#aeb7c6}
-@media(max-width:820px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.foot .wrap{grid-template-columns:minmax(0,1fr)}.foot .biorow{flex-direction:column;align-items:flex-start}}
 </style>
 <footer class="band foot" id="contact">
   <div class="wrap">
@@ -272,8 +274,8 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     </div>
     <div class="bio">
       <h3>Short bio</h3>
-      <p id="biotext">Florens Jocker is a PhD researcher in Circular Area Development at the Faculty of Architecture and the Built Environment, TU Delft. His research looks at where construction and demolition materials can be kept in use in Dutch area development, within the NWO-funded ACT! consortium. He holds an MSc in Metropolitan Analysis, Design and Engineering from TU Delft and Wageningen University and Research.</p>
-      <button type="button" id="copybio">Copy bio</button>
+      <div class="biorow"><p id="biotext">Florens Jocker is a PhD researcher in Circular Area Development at the Faculty of Architecture and the Built Environment, TU Delft. His research looks at where construction and demolition materials can be kept in use in Dutch area development, within the NWO-funded ACT! consortium. He holds an MSc in Metropolitan Analysis, Design and Engineering from TU Delft and Wageningen University and Research.</p>
+      <button type="button" id="copybio">Copy bio</button></div>
     </div>
     <p class="end">Florens Jocker, 2026</p>
   </div>
