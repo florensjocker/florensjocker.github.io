@@ -44,8 +44,6 @@ document.getElementById("work").innerHTML=work.map(row).join("");
 document.getElementById("edu").innerHTML=edu.map(row).join("");
 
 
-const cb=document.getElementById("copybio");
-cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("biotext").textContent);cb.textContent="Copied"}catch(e){cb.textContent="Select the text to copy"}setTimeout(()=>cb.textContent="Copy bio",2500)});
 const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduce&&"IntersectionObserver" in window){
   const nums=[...document.querySelectorAll("[data-count]")];
