@@ -233,6 +233,9 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .foot p{margin:0;font-size:15px}
 .foot a{color:#fff}
 @media(min-width:821px){.foot .wrap>div>h3:first-child{min-height:calc(clamp(28px,3.2vw,36px)*1.08);display:flex;align-items:flex-end;margin-bottom:14px}}
+.foot .mapbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;text-decoration:none;color:#fff;border:1px solid #8f9ab0;padding:10px 16px;min-height:44px}
+.foot .mapbtn:hover{border-color:var(--cyan);color:#fff}
+.foot .mapbtn svg{width:16px;height:16px}
 .foot .prof{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px}
 .foot .prof a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;line-height:1.25}
 .foot .prof a:hover span{text-decoration:underline;text-decoration-color:var(--cyan)}
@@ -259,6 +262,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <div>
       <h3>Address</h3>
       <p>Faculty of Architecture and the Built Environment<br>Delft University of Technology<br>Julianalaan 134<br>2628 BL Delft</p>
+      <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Faculty+of+Architecture+and+the+Built+Environment%2C+Julianalaan+134%2C+2628+BL+Delft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.6 0-6.5 2.8-6.5 6.4 0 4.6 6.5 12.6 6.5 12.6s6.5-8 6.5-12.6c0-3.6-2.9-6.4-6.5-6.4zm0 9a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg>Open in Maps</a>
     </div>
     <div>
       <h3>Networks and projects</h3>
