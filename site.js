@@ -19,10 +19,9 @@ const pubEl=document.getElementById("pubs");
 pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors)}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are in preparation. They will be listed here with links once they are published.</p></div>`;
 
 const acts=[
-  ["2026 onwards","Council member, Dutch Circular Economy PhD-Postdoc Network","https://ce-network.github.io/","Representing TU Delft in the network. Co-organised its symposium Bridging Circular Society Research Silos in Utrecht, November 2026."],
-  ["Mar 2027","Workshop, Nationale Conferentie Circulaire Economie","https://www.nederlandcirculairin2050.nl/actueel/ncce","Co-organiser of an afternoon workshop in Rotterdam that builds on the symposium results."],
   ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners. Funded by NWO under NWA-ORC 2023, <a href=\"https://doi.org/10.61686/YKEGF27760\">doi.org/10.61686/YKEGF27760</a>."],
-  ["2026 onwards","Circular Built Environment Hub, TU Delft","https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment","Member of the faculty hub on circularity in the built environment."]
+  ["2026 onwards","Circular Built Environment Hub, TU Delft","https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment","Member of the faculty hub on circularity in the built environment."],
+  ["2026 onwards","Council member, Dutch Circular Economy PhD-Postdoc Network","https://ce-network.github.io/","Representing TU Delft in the network. Co-organised its symposium Bridging Circular Society Research Silos in Utrecht, November 2026."]
 ];
 const lk=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
 document.getElementById("acts").innerHTML=acts.map(a=>`<li><span class="d">${a[0]}</span><div><b>${lk(a[1],a[2])}</b><p>${a[3]}</p></div></li>`).join("");
