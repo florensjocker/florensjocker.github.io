@@ -44,6 +44,12 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .rule{border-top:1px solid var(--rule)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.case img{transition:filter .4s ease}
+
+.case:hover img{filter:saturate(1.15) brightness(1.06)}
+a{transition:color .2s ease,text-decoration-color .2s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -71,9 +77,14 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </header>
 
 <style>
-.hero{position:relative;color:#fff;background:#2b3243 url("img/hero-demolition.jpg") center 62%/cover no-repeat;padding-block:clamp(56px,8vw,112px)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,36,50,.82) 0%,rgba(30,36,50,.62) 55%,rgba(30,36,50,.45) 100%)}
-.hero .wrap{position:relative}
+.hero{position:relative;overflow:hidden;color:#fff;background:#2b3243;padding-block:clamp(56px,8vw,112px)}
+.hero::after{content:"";position:absolute;inset:-2%;z-index:0;background:url("img/hero-demolition.jpg") center 62%/cover no-repeat;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translateX(0)}to{transform:scale(1.07) translateX(-1.5%)}}
+.hero .head>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .head>*:nth-child(2){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,36,50,.82) 0%,rgba(30,36,50,.62) 55%,rgba(30,36,50,.45) 100%)}
+.hero .wrap{position:relative;z-index:2}
 .hero .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(42px,5.6vw,68px);font-weight:600;color:#fff}
 .hero .role{font-size:18px;margin:14px 0 0;max-width:30em;color:#fff}
@@ -144,8 +155,8 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     </div>
     <div>
       <div class="stat">
-        <div><b>95%</b><span>of materials from Dutch construction and demolition is recycled</span></div>
-        <div><b>8%</b><span>of construction material receives an equivalent or higher-value application</span></div>
+        <div><b data-count="95" data-suffix="%">95%</b><span>of materials from Dutch construction and demolition is recycled</span></div>
+        <div><b data-count="8" data-suffix="%">8%</b><span>of construction material receives an equivalent or higher-value application</span></div>
       </div>
       <p class="src">Sources: van der Schuit, J., van Hoorn, A., Sorel, N. and Rood, T. (2023). <a href="https://pbl.nl/downloads/pbl-2023-kenmerken-voorraad-en-materiaalketens-van-de-bouw-4853-pdf"><i>Kenmerken, voorraad en materiaalketens van de bouw</i></a>. PBL Planbureau voor de Leefomgeving, p. 23, based on Rijkswaterstaat (2020). Circle Economy and Metabolic (2022). <a href="https://www.circle-economy.com/resources/circularity-gap-report-built-environment-the-netherlands"><i>The Circularity Gap Report: Built Environment, the Netherlands</i></a>.</p>
     </div>
