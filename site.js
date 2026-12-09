@@ -1,8 +1,8 @@
 {
 const cases=[
-  {city:"Rotterdam",name:"Merwe-Vierhavens",txt:"Former fruit port becoming a mixed urban district.",img:"img/merwe-vierhavens.jpg",url:"https://m4hrotterdam.nl/",pos:"50% 60%"},
-  {city:"Amsterdam",name:"Marineterrein",txt:"Former naval site with temporary uses and experiments.",img:"img/marineterrein.jpg",url:"https://www.marineterrein.nl/en",pos:"50% 50%"},
-  {city:"Tilburg",name:"Ringpark Zuid",txt:"Post-war housing strip with phased demolition.",img:"img/ringpark-zuid.jpg",url:"https://www.tilburg.nl/gemeente/gebiedsontwikkeling/ringpark-zuid/",pos:"50% 40%"}
+  {city:"Rotterdam",name:"Merwe-Vierhavens",txt:"A former fruit port being redeveloped into a mixed urban district.",img:"img/merwe-vierhavens.jpg",url:"https://m4hrotterdam.nl/",pos:"50% 60%"},
+  {city:"Amsterdam",name:"Marineterrein",txt:"A former naval site now hosting temporary uses and experiments.",img:"img/marineterrein.jpg",url:"https://www.marineterrein.nl/en",pos:"50% 50%"},
+  {city:"Tilburg",name:"Ringpark Zuid",txt:"A post-war housing strip undergoing phased demolition.",img:"img/ringpark-zuid.jpg",url:"https://www.tilburg.nl/gemeente/gebiedsontwikkeling/ringpark-zuid/",pos:"50% 40%"}
 ];
 document.getElementById("cgrid").innerHTML=cases.map(c=>`<article class="case"><img src="${c.img}" alt="${c.name}, ${c.city}. Photo by Florens Jocker." loading="lazy" style="object-position:${c.pos}"><span class="city">${c.city}</span><h3><a href="${c.url}">${c.name}</a></h3><p>${c.txt}</p></article>`).join("");
 
@@ -16,7 +16,7 @@ const pubs=[
 ];
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pubEl=document.getElementById("pubs");
-pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors).replace(/\.$/,"")}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are in preparation. They will be listed here with links once they are published.</p></div>`;
+pubEl.innerHTML=pubs.length?`<ul class="plist">${pubs.map(p=>{const body=`<span class="t">${esc(p.title)}</span><br><span class="m">${esc(p.authors).replace(/\.$/,"")}${p.venue?`. ${esc(p.venue)}`:""}</span>`;return `<li><span class="y">${esc(p.year)}</span><div>${p.url?`<a href="${esc(p.url)}">${body}</a>`:body}</div><span class="k">${esc(p.type)}</span></li>`}).join("")}</ul>`:`<div class="empty"><p>My first papers are currently in preparation. They will be listed here with links once published.</p></div>`;
 
 const acts=[
   ["2026 onwards","ACT! consortium","https://act.sites.uu.nl/","PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners. Funded by NWO under NWA-ORC 2023, <a href=\"https://doi.org/10.61686/YKEGF27760\">doi.org/10.61686/YKEGF27760</a>."],
@@ -27,14 +27,14 @@ const lk=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
 document.getElementById("acts").innerHTML=acts.map(a=>`<li><span class="d">${a[0]}</span><div><b>${lk(a[1],a[2])}</b><p>${a[3]}</p></div></li>`).join("");
 
 const work=[
-  ["2026 onwards","PhD researcher, TU Delft","https://act.sites.uu.nl/","Circular Area Development in the Department of Management in the Built Environment, within the NWO-funded ACT! consortium."],
-  ["2025","Business consultant, ZICHT Consultants","https://www.zichtconsultants.nl/","Energy and infrastructure advice for clients such as ProRail, TenneT and Schiphol."],
-  ["2023 to 2024","Research intern, City of Amsterdam","https://www.energielabzuidoost.nl/living-lab-oud/life-arenapoort/","LIFE (Local Inclusive Future Energy) living lab. Stakeholder and project management in a district energy flexibility project at ArenaPoort, Amsterdam Zuidoost, with TU Delft and Liander, including workshops with residents and entrepreneurs."],
-  ["2023 to 2024","Executive director, Young Urban Engineers","https://www.youngurbanengineers.com/","Led the start-up consultancy: recruitment and supervision of team members, client acquisition and project management."],
-  ["2023","Research intern, MIT Senseable City Lab","https://madelivinglab.wixsite.com/quay-of-the-future","Quay of the Future living lab in Amsterdam. Aquathermal energy in the city's quay walls, with co-creation sessions and stakeholder interviews on implementation barriers."]
+  ["2026 onwards","PhD researcher, TU Delft","https://act.sites.uu.nl/","Circular Area Development in the Department of Management in the Built Environment, part of the NWO-funded ACT! consortium."],
+  ["2025","Business consultant, ZICHT Consultants","https://www.zichtconsultants.nl/","Energy and infrastructure advisory work for clients including ProRail, TenneT and Schiphol."],
+  ["2023 to 2024","Research intern, City of Amsterdam","https://www.energielabzuidoost.nl/living-lab-oud/life-arenapoort/","LIFE (Local Inclusive Future Energy) living lab. Stakeholder and project management in a district energy flexibility initiative at ArenaPoort, Amsterdam Zuidoost, with TU Delft and Liander, including workshops with residents and entrepreneurs."],
+  ["2023 to 2024","Executive director, Young Urban Engineers","https://www.youngurbanengineers.com/","Led the start-up consultancy, overseeing recruitment, team supervision, client acquisition and project management."],
+  ["2023","Research intern, MIT Senseable City Lab","https://madelivinglab.wixsite.com/quay-of-the-future","Quay of the Future living lab in Amsterdam. The project explored aquathermal energy in the city's quay walls, with co-creation sessions and stakeholder interviews to identify implementation barriers."]
 ];
 const edu=[
-  ["2022 to 2024","MSc Metropolitan Analysis, Design and Engineering","","Joint degree of TU Delft and Wageningen University and Research, at AMS Institute, Amsterdam."],
+  ["2022 to 2024","MSc Metropolitan Analysis, Design and Engineering","","Joint degree from TU Delft and Wageningen University and Research, completed at AMS Institute, Amsterdam."],
   ["2022","Minor Social Geography and Geoinformatics, Charles University","","Prague, Czech Republic."],
   ["2018 to 2022","BSc Spatial Planning and Design, University of Groningen","",""]
 ];
