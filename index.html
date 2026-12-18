@@ -26,6 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://florensjocker.github.io/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Florens Jocker, PhD researcher in Circular Area Development, TU Delft, over a photo of a demolition site.">
+<script src="js-on.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -74,9 +75,17 @@ h2[data-idx]::before{content:attr(data-idx);display:block;font:500 15px/1 "Sofia
 .stat div:last-child .units i.f{background:var(--petrol);border-color:var(--petrol)}
 
 /* MOTION. Everything below starts when it scrolls into view (elements.js adds .go) and is skipped with reduced motion. */
-/* counting units fill square by square */
-.units i.f{transition:background .2s,border-color .2s}
+/* figure blocks: the tone field rises from the bottom, the figure counts up, the 100 squares appear and then fill in order;
+   the 8% block follows the 95% block, so the drop reads as a sequence */
+.stat div{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1) var(--bd,0ms)}
+.stat div>*{transition:opacity .6s ease calc(var(--bd,0ms) + 300ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--bd,0ms) + 300ms)}
+.stat div:last-child{--bd:1300ms}
+.js .stat div:not(.go){clip-path:inset(100% 0 0 0)}
+.js .stat div:not(.go)>*{opacity:0;transform:translateY(10px)}
+.units i{transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .25s,border-color .25s}
+.js .stat div:not(.go) .units i{transform:scale(0)}
 .js .stat div:not(.go) .units i.f{background:transparent;border-color:rgba(21,21,21,.35)}
+@media (prefers-reduced-motion:reduce){.js .stat div:not(.go){clip-path:none}.js .stat div:not(.go)>*{opacity:1;transform:none}.js .stat div:not(.go) .units i{transform:none}}
 /* case photos: name overprinted on the photo (Martens) and the abstract scale bar filling */
 .ph{position:relative;overflow:hidden}
 .op{position:absolute;left:14px;bottom:8px;right:14px;font:700 clamp(30px,3.2vw,46px)/.9 var(--title);color:#F6F5F1;mix-blend-mode:screen;opacity:.92;
@@ -209,7 +218,7 @@ ul.tl{position:relative;padding-left:22px}
     <div>
       <div class="stat">
         <div><b data-count="95" data-suffix="%">95%</b><span class="units" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span><span>of materials from Dutch construction and demolition is recycled</span></div>
-        <div><b data-count="8" data-suffix="%">8%</b><span class="units" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>of construction material receives an equivalent or higher-value application</span></div>
+        <div><b data-count="8" data-suffix="%" data-delay="1300">8%</b><span class="units" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>of construction material receives an equivalent or higher-value application</span></div>
       </div>
       <p class="src">Sources: van der Schuit, J., van Hoorn, A., Sorel, N. and Rood, T. (2023). <a href="https://pbl.nl/downloads/pbl-2023-kenmerken-voorraad-en-materiaalketens-van-de-bouw-4853-pdf"><i>Kenmerken, voorraad en materiaalketens van de bouw</i></a>. PBL Planbureau voor de Leefomgeving, p. 23, based on Rijkswaterstaat (2020). Circle Economy and Metabolic (2022). <a href="https://www.circle-economy.com/resources/circularity-gap-report-built-environment-the-netherlands"><i>The Circularity Gap Report: Built Environment, the Netherlands</i></a>.</p>
       <div class="shadow radar">
