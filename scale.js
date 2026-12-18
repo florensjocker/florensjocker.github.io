@@ -1,26 +1,31 @@
-/* Scale bar in the menu. Each menu link covers one or more parts of the page; its segment fills in cyan
-   as you read those parts, so passed parts are full and the current one is partly filled. */
+/* Scale bar in the menu. The segments under the menu words form one bar that fills in cyan as you read.
+   Teaching and Activities sit side by side on the page, so their two segments act as one longer segment:
+   it fills from the left across both words over the shared section and Background. */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.top nav a'));
-  if(!links.length)return;
-  /* parts each link stands for: Research also covers the research areas, Activities also covers Background */
-  var extra={'#research':['areas'],'#activities':['cv']};
-  var groups=links.map(function(a){
-    var h=a.getAttribute('href'),ids=[h.slice(1)].concat(extra[h]||[]);
-    return ids.map(function(id){return document.getElementById(id)}).filter(Boolean)});
-  function span(els){
-    var top=Infinity,bottom=-Infinity;
-    els.forEach(function(e){var r=e.getBoundingClientRect();top=Math.min(top,r.top);bottom=Math.max(bottom,r.bottom)});
-    return {top:top,bottom:bottom}}
+  var nav=document.querySelector('.top nav');if(!nav)return;
+  function link(h){return nav.querySelector('a[href="'+h+'"]')}
+  function el(id){return document.getElementById(id)}
+  function band(id){var e=el(id);return e?(e.closest('section')||e):null}
+  var groups=[
+    {links:[link('#publications')],parts:[el('publications')]},
+    {links:[link('#research')],parts:[el('research'),el('areas')]},
+    {links:[link('#teaching'),link('#activities')],parts:[band('teaching'),el('cv')]},
+    {links:[link('#contact')],parts:[el('contact')]}
+  ].map(function(g){g.links=g.links.filter(Boolean);g.parts=g.parts.filter(Boolean);return g}).filter(function(g){return g.links.length&&g.parts.length});
   function update(){
     var line=innerHeight*0.45,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-    links.forEach(function(a,i){
-      if(!groups[i].length)return;
-      var r=span(groups[i]),p=end?1:(line-r.top)/(r.bottom-r.top);
-      p=Math.max(0,Math.min(1,p));
-      a.style.setProperty('--p',p.toFixed(3));
-      a.classList.toggle('done',p>=1);a.classList.toggle('on',p>0&&p<1);
-      if(p>0&&p<1)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    groups.forEach(function(g){
+      var top=Infinity,bottom=-Infinity;
+      g.parts.forEach(function(e){var r=e.getBoundingClientRect();top=Math.min(top,r.top);bottom=Math.max(bottom,r.bottom)});
+      var p=end?1:Math.max(0,Math.min(1,(line-top)/(bottom-top)));
+      /* spread the fill over the group's links in proportion to their widths */
+      var widths=g.links.map(function(a){return a.offsetWidth}),total=widths.reduce(function(s,w){return s+w},0),done=p*total,acc=0;
+      g.links.forEach(function(a,i){
+        var q=Math.max(0,Math.min(1,(done-acc)/widths[i]));acc+=widths[i];
+        a.style.setProperty('--p',q.toFixed(3));
+        a.classList.toggle('done',p>=1);a.classList.toggle('on',p>0&&p<1);
+        if(p>0&&p<1)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+      });
     });
   }
   addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);update();
