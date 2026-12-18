@@ -20,5 +20,8 @@
   var st=document.createElement('style');st.textContent='.tl li::before{transition-delay:var(--d,0ms)}';document.head.appendChild(st);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.2});
   els.forEach(function(el){io.observe(el)});
+  /* safety net: anything on screen that the observer missed is shown anyway, so content is never left hidden */
+  function sweep(){els.forEach(function(el){if(el.classList.contains('go'))return;var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go(el)})}
+  addEventListener('scroll',sweep,{passive:true});addEventListener('load',sweep);setTimeout(sweep,1500);
   setTimeout(function(){document.querySelectorAll('.hbar').forEach(go)},100);
 })();
