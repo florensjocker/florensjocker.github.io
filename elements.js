@@ -3,7 +3,7 @@
 (function(){
   var root=document.documentElement;root.classList.add('js');/* also set early by js-on.js in the head */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els=[].slice.call(document.querySelectorAll('.rule,.stat,.case,.tl'));
+  var els=[].slice.call(document.querySelectorAll('.rule,.stat,.case,.tl,.lv'));
   function go(el){el.classList.add('go');if(el.classList.contains('stat'))[].slice.call(el.children).forEach(function(c){c.classList.add('go')})}
   /* the figure blocks are clipped while hidden, so their wrapper .stat is watched instead */
   if(reduce||!('IntersectionObserver' in window)){els.forEach(go);return}

@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://florensjocker.github.io/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Florens Jocker, PhD researcher in Circular Area Development, TU Delft, over a photo of a demolition site.">
-<script src="js-on.js?v=20261218d"></script>
+<script src="js-on.js?v=20261218e"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -110,7 +110,7 @@ html body .top nav a::before{content:"";position:absolute;left:0;right:0;bottom:
 html body .top nav a:first-child::before{border-left-width:.5px}
 html body .top nav a::after{content:"";position:absolute;left:0;bottom:9px;height:5px;width:calc(var(--p,0)*100%);background:var(--cyan);transition:width .2s linear}
 html body .top nav a.on,html body .top nav a.done{opacity:1}
-@media(max-width:560px){html body .top nav a{padding:10px 10px 14px}html body .top nav a::before,html body .top nav a::after{bottom:7px;height:4px}}
+@media(max-width:560px){html body .top nav{width:100%;flex-wrap:nowrap}html body .top nav a{flex:auto;text-align:center;padding:8px 2px 13px;font-size:14px}html body .top nav a::before,html body .top nav a::after{bottom:6px;height:4px}}
 </style>
 </head>
 <body>
@@ -231,6 +231,36 @@ html body .top nav a.on,html body .top nav a.done{opacity:1}
         <p class="later">The code will be made available later, so others can run the radar for their own field.</p>
       </div>
     </div>
+  </div>
+  <div class="wrap">
+<style>
+/* exploded levels: the six policy levels as floors pulled apart, the ambition drawn down through them,
+   solid where it binds, dashed and fading where it loses its grip (design language, Techniques) */
+.lv{margin-top:clamp(40px,5vw,64px)}
+.lv-svg{display:block;width:100%;height:auto;max-width:1060px;overflow:visible}
+.lv-svg text{font:15px "Sofia Sans",Arial,sans-serif;fill:var(--mute)}
+.lv-svg .lv-t{fill:var(--ink)}
+.lv-svg .lv-n{font-family:var(--note);font-style:italic;font-size:17px}
+.lv-cap{font-size:15px;color:var(--mute);margin:10px 0 0;max-width:52em}
+.lv-cap b{color:var(--ink);font-weight:600}
+.lv-p{transition:transform 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--i)*90ms),opacity .6s ease calc(var(--i)*90ms)}
+.lv-l1,.lv-l2,.lv-l3{stroke-dashoffset:0}
+.lv-l1{transition:clip-path .7s ease 1.2s}
+.lv-l2{transition:clip-path .7s ease 1.9s}
+.lv-l3{transition:clip-path .6s ease 2.6s}
+.lv-dot,.lv-t{transition:opacity .5s ease 1s}
+.lv-n{transition:opacity .6s ease 3.1s}
+.js .lv:not(.go) .lv-p{transform:translateY(var(--dy));opacity:.3}
+.js .lv:not(.go) .lv-l1,.js .lv:not(.go) .lv-l2,.js .lv:not(.go) .lv-l3{clip-path:inset(0 0 100% 0)}
+.lv-l1,.lv-l2,.lv-l3{clip-path:inset(0 0 0 0)}
+.js .lv:not(.go) .lv-dot,.js .lv:not(.go) .lv-t,.js .lv:not(.go) .lv-n{opacity:0}
+@media(max-width:640px){.lv-svg text{font-size:40px}.lv-svg .lv-n,.lv-svg .lv-t{display:none}}
+@media (prefers-reduced-motion:reduce){.js .lv:not(.go) .lv-p{transform:none;opacity:1}.js .lv:not(.go) .lv-l1,.js .lv:not(.go) .lv-l2,.js .lv:not(.go) .lv-l3{clip-path:none}.js .lv:not(.go) .lv-dot,.js .lv:not(.go) .lv-t,.js .lv:not(.go) .lv-n{opacity:1}}
+</style>
+    <figure class="lv" style="margin-left:0;margin-right:0">
+      <svg class="lv-svg" viewBox="0 0 1000 430" role="img" aria-labelledby="lv-cap"><g class="lv-planes"><g class="lv-p" style="--i:0;--dy:0px"><path d="M150,86 L220,40 L950,40 L880,86 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.55)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="68.0" text-anchor="end">EU</text></g><g class="lv-p" style="--i:1;--dy:-56px"><path d="M150,148 L220,102 L950,102 L880,148 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.50)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="130.0" text-anchor="end">national</text></g><g class="lv-p" style="--i:2;--dy:-112px"><path d="M150,210 L220,164 L950,164 L880,210 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.44)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="192.0" text-anchor="end">provincial</text></g><g class="lv-p" style="--i:3;--dy:-168px"><path d="M150,272 L220,226 L950,226 L880,272 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.39)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="254.0" text-anchor="end">regional</text></g><g class="lv-p" style="--i:4;--dy:-224px"><path d="M150,334 L220,288 L950,288 L880,334 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.33)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="316.0" text-anchor="end">municipal</text></g><g class="lv-p" style="--i:5;--dy:-280px"><path d="M150,396 L220,350 L950,350 L880,396 Z" fill="rgba(21,21,21,.045)" stroke="rgba(21,21,21,0.28)" stroke-width=".75" vector-effect="non-scaling-stroke"/><text x="134" y="378.0" text-anchor="end">area</text></g></g><line class="lv-l1" x1="640" y1="18" x2="640" y2="187.0" stroke="#151515" stroke-width="2.5"/><line class="lv-l2" x1="640" y1="187.0" x2="640" y2="311.0" stroke="#151515" stroke-opacity=".45" stroke-width="1.25" stroke-dasharray="5 6"/><line class="lv-l3" x1="640" y1="311.0" x2="640" y2="373.0" stroke="#151515" stroke-opacity=".2" stroke-width="1" stroke-dasharray="2 9"/><circle class="lv-dot" cx="640" cy="18" r="6" fill="#151515"/><text class="lv-t" x="656" y="23">circular ambition, set at European level</text><text class="lv-n" x="910" y="413.0" text-anchor="end">by the area, little of it is left to act on</text></svg>
+      <figcaption class="lv-cap" id="lv-cap"><b>An ambition set high loses its grip on the way down.</b> The six policy levels drawn as floors pulled apart. A circular ambition set at European level is passed down level by level, and by the time it reaches the area it has little a place can act on.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -382,8 +412,8 @@ html body .top nav a.on,html body .top nav a.done{opacity:1}
   </div>
 </footer>
 
-<script src="site.js?v=20261218d"></script>
-<script src="scale.js?v=20261218d"></script>
-<script src="elements.js?v=20261218d"></script>
+<script src="site.js?v=20261218e"></script>
+<script src="scale.js?v=20261218e"></script>
+<script src="elements.js?v=20261218e"></script>
 </body>
 </html>
