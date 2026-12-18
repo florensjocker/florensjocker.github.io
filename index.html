@@ -65,10 +65,7 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .shadow.radar{margin-top:28px}
 
-/* edge index: section number above each heading (Grootens) */
-h2[data-idx]::before{content:attr(data-idx);display:block;font:500 15px/1 "Sofia Sans",Arial,sans-serif;color:var(--mute);margin-bottom:12px;letter-spacing:.02em}
-.foot h2[data-idx]::before{color:rgba(255,255,255,.55)}
-/* counting units: 100 squares under each figure (Neurath, Isotype) */
+.foot /* counting units: 100 squares under each figure (Neurath, Isotype) */
 .units{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:4px 0 14px;max-width:220px}
 .units i{display:block;aspect-ratio:1;border:.5px solid rgba(21,21,21,.35)}
 .units i.f{background:var(--ink);border-color:var(--ink)}
@@ -100,13 +97,16 @@ ul.tl{position:relative;padding-left:22px}
 .js .tl:not(.go) li::before{transform:scale(0)}
 @media (prefers-reduced-motion:reduce){.js .tl:not(.go)::before{transform:none}.js .case:not(.go) .op{clip-path:none;transform:none}.js .tl:not(.go) li::before{transform:none}}
 
-/* corner scale bar from the slide master: one segment per numbered section, filled up to the one you are reading */
-.sbar{display:flex;height:7px;width:110px;margin-left:24px;flex:none}
-.sbar i{flex:1;border:.5px solid rgba(255,255,255,.45);border-left-width:0;transition:background .3s}
-.sbar i:first-child{border-left-width:.5px}
-.sbar i.on{background:rgba(255,255,255,.85)}
-.top nav{align-items:center}
-@media(max-width:560px){.sbar{display:none}}
+/* scale bar in the menu: one segment under each menu word, together one bar. Passed parts fill in cyan,
+   the part you are reading fills as you read it (scale.js sets --p on each link). */
+html body .top nav{gap:0;align-items:stretch}
+html body .top nav a{position:relative;padding:12px 14px 16px;opacity:.7;transition:opacity .3s}
+html body .top nav a:hover{opacity:1;text-decoration:none}
+html body .top nav a::before{content:"";position:absolute;left:0;right:0;bottom:9px;height:5px;border:.5px solid rgba(255,255,255,.4);border-left-width:0}
+html body .top nav a:first-child::before{border-left-width:.5px}
+html body .top nav a::after{content:"";position:absolute;left:0;bottom:9px;height:5px;width:calc(var(--p,0)*100%);background:var(--cyan);transition:width .2s linear}
+html body .top nav a.on,html body .top nav a.done{opacity:1}
+@media(max-width:560px){html body .top nav a{padding:10px 10px 14px}html body .top nav a::before,html body .top nav a::after{bottom:7px;height:4px}}
 </style>
 </head>
 <body>
@@ -128,7 +128,6 @@ ul.tl{position:relative;padding-left:22px}
       <a href="#teaching">Teaching</a>
       <a href="#activities">Activities</a>
       <a href="#contact">Contact</a>
-      <span class="sbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </nav>
   </div>
 </header>
@@ -180,7 +179,7 @@ ul.tl{position:relative;padding-left:22px}
 <section class="band rule" id="publications">
   <div class="wrap">
     <div class="pubhead">
-      <h2 data-idx="01" data-short="Publications">Publications and contributions</h2>
+      <h2>Publications and contributions</h2>
       <p>Journal articles, conference papers, reports and theses, newest first (PhD papers in progress).</p>
     </div>
     <!-- Add publications here, newest first: copy one <li> below and change year, link, title, authors with venue, and type. Leave out the <a> when there is no link. -->
@@ -211,7 +210,7 @@ ul.tl{position:relative;padding-left:22px}
 <section class="band rule" id="research">
   <div class="wrap two">
     <div class="body">
-      <h2 data-idx="02" data-short="Research">Circular ambitions have outpaced their results</h2>
+      <h2>Circular ambitions have outpaced their results</h2>
       <p>The construction sector is the largest consumer of raw materials in the Netherlands. Nearly all of its waste is recycled, yet most of it ends up in low-grade applications such as road foundations. Policy translates circular ambitions into strategies and actions, and that translation stalls in both directions. Ambitions are set far ahead without a spatial boundary a place can act on. Actions stay local and temporary, and what they reveal has no route back to the goals.</p>
       <p>A material loop can only close within a spatial boundary, and closing it needs nearby room to sort, store and process materials. Area development is where goals, actors, facilities and released materials meet within one boundary. That makes it the place where these questions become concrete.</p>
     </div>
@@ -251,7 +250,7 @@ ul.tl{position:relative;padding-left:22px}
 <section class="band rule" id="areas">
   <div class="wrap">
     <div class="chead">
-      <h2 data-idx="03" data-short="Research areas">Research areas</h2>
+      <h2>Research areas</h2>
       <p>Over four years, my research follows three Dutch area developments, each at a different stage of development. In each area I work closely with the local parties and stakeholders.</p>
     </div>
     <div class="cgrid" id="cgrid">
@@ -280,7 +279,7 @@ ul.tl{position:relative;padding-left:22px}
 <section class="band rule">
   <div class="wrap tgrid">
     <div id="teaching">
-      <h2 data-idx="04" data-short="Teaching">Teaching</h2>
+      <h2>Teaching</h2>
       <ul class="tl">
         <li><span class="d">2026 to 2027</span><div><b>WV4 Bouwkunde als wetenschap</b><p>Guiding a group of second-year bachelor students through their first research proposal and literature review, on heritage reuse and transformation with clustering and classification as computational method. Taught in Dutch.</p></div></li>
         <li><span class="d">2026</span><div><b>Teaching and supervision training</b><p>TU Delft courses in small group teaching and in supervising students.</p></div></li>
@@ -288,7 +287,7 @@ ul.tl{position:relative;padding-left:22px}
       </ul>
     </div>
     <div id="activities">
-      <h2 data-idx="05" data-short="Activities">Activities and networks</h2>
+      <h2>Activities and networks</h2>
       <ul class="tl" id="acts">
         <li><span class="d">2026 onwards</span><div><b><a href="https://act.sites.uu.nl/">ACT! consortium</a></b><p>PhD researcher on the built environment case of Accelerating the Circular Transition, a consortium of six universities and over forty partners. Funded by NWO under NWA-ORC 2023, <a href="https://doi.org/10.61686/YKEGF27760">doi.org/10.61686/YKEGF27760</a>.</p></div></li>
         <li><span class="d">2026 onwards</span><div><b><a href="https://www.tudelft.nl/bk/onderzoek/onderzoeksthemas/circular-built-environment">Circular Built Environment Hub, TU Delft</a></b><p>Member of the faculty hub on circularity in the built environment.</p></div></li>
@@ -303,7 +302,7 @@ ul.tl{position:relative;padding-left:22px}
 </style>
 <section class="band rule" id="cv">
   <div class="wrap">
-    <h2 data-idx="06" data-short="Background" style="margin-bottom:24px">Background</h2>
+    <h2 style="margin-bottom:24px">Background</h2>
     <div class="tgrid cv">
       <div>
         <h3 style="margin-bottom:12px">Education</h3>
@@ -354,7 +353,7 @@ ul.tl{position:relative;padding-left:22px}
 <footer class="band foot" id="contact">
   <div class="wrap">
     <div>
-      <h2 data-idx="07" data-short="Contact">Contact</h2>
+      <h2>Contact</h2>
       <p style="margin-top:14px">For questions about circular area development, the research areas or the tools, get in touch through TU Delft or:</p>
       <div class="prof">
         <a href="https://www.linkedin.com/in/florensjocker"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#0a66c2"/><rect x="7" y="12.5" width="4" height="12.5" fill="#fff"/><circle cx="9" cy="8.6" r="2.3" fill="#fff"/><path d="M14 12.5h3.8v1.8c.6-1.1 2-2.1 4-2.1 4 0 4.7 2.6 4.7 6V25h-4v-6.1c0-1.5 0-3.3-2-3.3s-2.4 1.6-2.4 3.2V25H14z" fill="#fff"/></svg><span>LinkedIn</span></a>
