@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://florensjocker.github.io/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Florens Jocker, PhD researcher in Circular Area Development, TU Delft, over a photo of a demolition site.">
-<script src="js-on.js?v=20261218b"></script>
+<script src="js-on.js?v=20261218c"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -65,8 +65,9 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .shadow.radar{margin-top:28px}
 
-.foot /* counting units: 100 squares under each figure (Neurath, Isotype) */
-.units{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:4px 0 14px;max-width:220px}
+/* counting units: 100 squares under each figure (Neurath, Isotype) */
+.units{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;margin:4px 0 14px;width:100%;max-width:220px;align-self:flex-start}
+.stat div{min-width:0}
 .units i{display:block;aspect-ratio:1;border:.5px solid rgba(21,21,21,.35)}
 .units i.f{background:var(--ink);border-color:var(--ink)}
 .stat div:last-child .units i.f{background:var(--petrol);border-color:var(--petrol)}
@@ -381,8 +382,8 @@ html body .top nav a.on,html body .top nav a.done{opacity:1}
   </div>
 </footer>
 
-<script src="site.js?v=20261218b"></script>
-<script src="scale.js?v=20261218b"></script>
-<script src="elements.js?v=20261218b"></script>
+<script src="site.js?v=20261218c"></script>
+<script src="scale.js?v=20261218c"></script>
+<script src="elements.js?v=20261218c"></script>
 </body>
 </html>
