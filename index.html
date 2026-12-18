@@ -60,7 +60,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .case img{transition:filter .4s ease}
-.case:hover img{filter:saturate(1.15) brightness(1.06)}
+.case .ph:hover img{filter:saturate(1.15) brightness(1.06)}
 a{transition:color .2s ease,text-decoration-color .2s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .shadow.radar{margin-top:28px}
@@ -84,7 +84,10 @@ a{transition:color .2s ease,text-decoration-color .2s ease}
 .js .stat div:not(.go) .units i.f{background:transparent;border-color:rgba(21,21,21,.35)}
 @media (prefers-reduced-motion:reduce){.js .stat div:not(.go){clip-path:none}.js .stat div:not(.go)>*{opacity:1;transform:none}.js .stat div:not(.go) .units i{transform:none}}
 /* case photos: name overprinted on the photo (Martens) and the abstract scale bar filling */
-.ph{position:relative;overflow:hidden}
+.ph{position:relative;overflow:hidden;display:block;text-decoration:none}
+.ph:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.case h3.op{margin:0}
+.case .city{margin-bottom:4px}
 .op{position:absolute;left:14px;bottom:8px;right:14px;font:700 clamp(30px,3.2vw,46px)/.9 var(--title);color:#F6F5F1;mix-blend-mode:screen;opacity:.92;
   clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1) .25s,transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
 .js .case:not(.go) .op{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}
@@ -254,9 +257,9 @@ html body .top nav a.on,html body .top nav a.done{opacity:1}
       <p>Over four years, my research follows three Dutch area developments, each at a different stage of development. In each area I work closely with the local parties and stakeholders.</p>
     </div>
     <div class="cgrid" id="cgrid">
-      <article class="case"><div class="ph"><img src="img/merwe-vierhavens.jpg" alt="Merwe-Vierhavens, Rotterdam. Photo by Florens Jocker." loading="lazy" style="object-position:50% 60%"><span class="op" aria-hidden="true">Merwe-Vierhavens</span></div><span class="city">Rotterdam</span><h3><a href="https://m4hrotterdam.nl/">Merwe-Vierhavens</a></h3><p>Former fruit port becoming a mixed urban district.</p></article>
-      <article class="case"><div class="ph"><img src="img/marineterrein.jpg" alt="Marineterrein, Amsterdam. Photo by Florens Jocker." loading="lazy" style="object-position:50% 50%"><span class="op" aria-hidden="true">Marineterrein</span></div><span class="city">Amsterdam</span><h3><a href="https://www.marineterrein.nl/en">Marineterrein</a></h3><p>Former naval site with temporary uses and experiments.</p></article>
-      <article class="case"><div class="ph"><img src="img/ringpark-zuid.jpg" alt="Ringpark Zuid, Tilburg. Photo by Florens Jocker." loading="lazy" style="object-position:50% 40%"><span class="op" aria-hidden="true">Ringpark Zuid</span></div><span class="city">Tilburg</span><h3><a href="https://www.tilburg.nl/gemeente/gebiedsontwikkeling/ringpark-zuid/">Ringpark Zuid</a></h3><p>Post-war housing strip with phased demolition.</p></article>
+      <article class="case"><a class="ph" href="https://m4hrotterdam.nl/"><img src="img/merwe-vierhavens.jpg" alt="Merwe-Vierhavens, Rotterdam. Photo by Florens Jocker." loading="lazy" style="object-position:50% 60%"><h3 class="op">Merwe-Vierhavens</h3></a><span class="city">Rotterdam, South Holland</span><p>Former fruit port becoming a mixed urban district.</p></article>
+      <article class="case"><a class="ph" href="https://www.marineterrein.nl/en"><img src="img/marineterrein.jpg" alt="Marineterrein, Amsterdam. Photo by Florens Jocker." loading="lazy" style="object-position:50% 50%"><h3 class="op">Marineterrein</h3></a><span class="city">Amsterdam, North Holland</span><p>Former naval site with temporary uses and experiments.</p></article>
+      <article class="case"><a class="ph" href="https://www.tilburg.nl/gemeente/gebiedsontwikkeling/ringpark-zuid/"><img src="img/ringpark-zuid.jpg" alt="Ringpark Zuid, Tilburg. Photo by Florens Jocker." loading="lazy" style="object-position:50% 40%"><h3 class="op">Ringpark Zuid</h3></a><span class="city">Tilburg, North Brabant</span><p>Post-war housing strip with phased demolition.</p></article>
     </div>
     <div class="shadow">
       <h3>Shadow Case Register</h3>
